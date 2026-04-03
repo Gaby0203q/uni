@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Registro</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <!-- LADO IZQUIERDO -->
+            <div class="lado-izquierdo">
+                <img src="img/university.png">
+                <h1>ESCUELA DIGITAL</h1>
+                <br>
+                <p>¡Da el siguiente paso en tu futuro! 
+Regístrate y comienza a construir tu camino profesional hoy mismo.</p>
+            </div>
+           
+        <div class="carrusel">
+            <div class="slides">
+                <img src="img/dg.webp">
+                <img src="img/animacion.webp">
+                <img src="img/d.textil.jpg">
+                <img src="img/industrial.jpg">
+                <img src="img/marke.webp">
+                <img src="img/programacion.webp">
+            </div>
+
+             <button class="prev">❮</button>
+            <button class="next">❯</button>
+        </div>
+        <script>
+            let index = 0;
+            const slides = document.querySelector(".slides");
+            const total = document.querySelectorAll(".slides img").length;
+
+            document.querySelector(".next").addEventListener("click", () => {
+                index = (index + 1) % total;
+                actualizar();
+            });
+
+            document.querySelector(".prev").addEventListener("click", () => {
+                index = (index - 1 + total) % total;
+                actualizar();
+            });
+
+            function actualizar(){
+                slides.style.transform = `translateX(-${index * 100}%)`;
+            }
+        </script>
+            <!-- LADO DERECHO -->
+        <div class="lado-derecho">
+            <form class="formulario" id="formulario">
+                <h2>Formulario de Registro</h2>
+                <center><h3>Forma parte de la nueva generación digital.</h3></center>
+                    <br>
+                        <input type="text" placeholder="Nombre" required>
+                        <input type="text" placeholder="Apellido" required>
+                        <input type="tel" placeholder="Teléfono" required>
+                        <input type="email" placeholder="Correo" required>
+
+                    <!-- SELECTOR -->
+                    <select required>
+                        <option value="">Selecciona tu carrera</option>
+                        <option>Diseño Gráfico</option>
+                        <option>Programación</option>
+                        <option>Marketing Digital</option>
+                        <option>Diseño Textil</option>
+                        <option>Animación 3D</option>
+                        <option>Diseño Industrial</option>
+                    </select>
+
+                    <button type="submit">Enviar Registro</button>
+            </form>
+        </div>
+    </div>
+    <script>
+    const form = document.getElementById("formulario");
+
+    form.addEventListener("submit", function(e){
+        e.preventDefault();
+
+        const datos = {
+            nombre: form[0].value,
+            apellido: form[1].value,
+            telefono: form[2].value,
+            correo: form[3].value,
+            carrera: form[4].value
+        };
+
+        fetch("https://script.google.com/macros/s/AKfycbxsZTFviynyNK8o1mQ0lcaN389cWYn-8yATSf4ldkJnEzDbiCh0Np0g7BnFro80lqS4/exec", {
+            method: "POST",
+            body: JSON.stringify(datos)
+        })
+        .then(res => res.text())
+        .then(data => {
+            alert("Error al enviar ❌");
+            form.reset();
+        })
+        .catch(err => {
+            alert("Registro enviado correctamente ✅");
+            console.error(err);
+        });
+    });
+    </script>
+
+</body>
+<footer>
+    <center><p class="copy">Fernanda Rodriguez y Abdy Zapata© 2026 Escuela Digital | Todos los derechos reservados</p></center>
+</footer>
+</html>
